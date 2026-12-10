@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The starting index is zero in the OEIS offset. The even congruence begins with parameter one and therefore skips index zero.",
+      "clause": "initial_value",
+      "conclusion": "The coefficient at index zero is one. This premise identifies the sequence and supplies no modular conclusion on its own.",
+      "definitions": "The sequence is the unsigned Euler secant sequence. Its formal secant generating series has constant coefficient one.",
+      "dependencies": "The generating-series normalization and the OEIS data identify the initial value. The pinned recurrence separately records this base case.",
+      "hypotheses": "The equality at index zero is the first premise and sits alongside the recurrence for all positive indices.",
+      "nonvacuity": "The published data begin with one. A sequence satisfying the initial value and recurrence exists by successive integer evaluation.",
+      "quantifiers": "The initial-value premise applies to each candidate sequence from the natural numbers to the integers.",
+      "scope_and_credit": "The base value belongs to the definition of OEIS A000364. Bala uses that existing sequence in his 2013 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to one the sum has a single term with j equal to one. At any m the last term uses index zero, and v is at most n.",
+      "clause": "defining_recurrence",
+      "conclusion": "Both recurrences express the value at m as the same sum of earlier integer values. The sign exponent becomes v plus two and the earlier index becomes n minus v.",
+      "definitions": "A finite index of value v represents summation index j equal to v plus one. The binomial arguments then become twice m and twice j.",
+      "dependencies": "The Ralf Stephan OEIS recurrence agrees by replacing its earlier-term index i with m minus j and using binomial symmetry. Finite sums and integer arithmetic express the resulting recurrence in Lean.",
+      "hypotheses": "The recurrence is assumed for the integer sequence with initial value one. It is the coefficient identity obtained by multiplying the secant and cosine series.",
+      "nonvacuity": "Each summand uses an index below m, so recursion defines an integer sequence. Induction on m gives a unique sequence with these premises.",
+      "quantifiers": "The Lean step runs over every natural number n. Setting the manuscript index m to n plus one covers every positive index.",
+      "scope_and_credit": "OEIS records the generating function and credits Ralf Stephan with this recurrence form. The recurrence identifies the sequence for both of Bala’s proposed congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index tested is two, where the data give five. Index zero is excluded and has initial value one.",
+      "clause": "even_congruence",
+      "conclusion": "The remainder is five at every positive even index. This remainder equality expresses the congruence because five lies between zero and fifty-nine.",
+      "definitions": "The tested value is the Euler secant number at twice n. Its least nonnegative remainder is taken with positive modulus sixty.",
+      "dependencies": "The assertion uses the recurrence-defined integer values and integer remainder for a positive divisor. The second clause imposes its own independent index condition.",
+      "hypotheses": "The sequence satisfies the initial value and recurrence. The even clause additionally requires its natural number parameter to be at least one.",
+      "nonvacuity": "Parameter one is allowed, and the recurrence-defined sequence has a value at every positive even index.",
+      "quantifiers": "Every natural n at least one ranges over exactly the integers allowed in the first congruence of the OEIS sentence.",
+      "scope_and_credit": "This is the first congruence proposed by Peter Bala in the OEIS FORMULA entry of July 26, 2013. Greathouse later identified its prior ingredients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter zero yields index one and the published value there is one. Every larger natural parameter yields a larger odd index.",
+      "clause": "odd_congruence",
+      "conclusion": "The remainder is one at every positive odd index. Because one is a canonical remainder modulo sixty, this expresses the stated congruence.",
+      "definitions": "The sequence is evaluated at twice the parameter plus one. The divisor is the positive integer sixty and the comparison uses integer remainder.",
+      "dependencies": "The clause uses the common defining premises, the natural index type and positive-divisor integer remainder. It does not use the even congruence as a premise.",
+      "hypotheses": "The initial value and recurrence identify the integer sequence. The natural number type itself supplies the lower bound of zero for the parameter.",
+      "nonvacuity": "Parameter zero is allowed. The sequence defined by the recursion exists at index one and at every later odd index.",
+      "quantifiers": "The Lean parameter ranges over all natural numbers, exactly the integer parameters at least zero in Bala’s second congruence.",
+      "scope_and_credit": "Peter Bala proposed this odd-index congruence in the same 2013 OEIS sentence as the even-index congruence. The target requires both assertions in conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fe2cf8f791700c08e6dad2433ff0ea4db8db8dd397bc7d280a156502ebcc2de",
+  "repository": "lean4human/L4H-20261210-221253-937A-BalaSecantNumberCongruencesModuloSixty",
+  "reviewer_operation": "site-review-6cc2HdShxSaEnYwDoQVljtq2CtMaGBCMeLAEW9t61B0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The July 26, 2013 source sentence by Peter Bala contains two modular assertions for OEIS A000364. The frozen README preserves both bounds and the respective remainders and gives the sequence definition. The four aligned excerpts account for the base case, the generating function through its equivalent recurrence, and the two universal remainder clauses. The Lean conjunction retains the positive direction of both conjectured congruences.",
+  "source_digest": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad",
+  "target_id": "proposition"
+}
