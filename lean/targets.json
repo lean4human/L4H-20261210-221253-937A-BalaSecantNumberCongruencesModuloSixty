@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221253-937A-BalaSecantNumberCongruencesModuloSixty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(m)$ be the Euler secant numbers in OEIS A000364. The two congruences are\n\n$$\n\\begin{aligned}\na(2n) &\\equiv 5 \\pmod{60} &&\\text{for every integer } n\\ge 1,\\\\\na(2n+1) &\\equiv 1 \\pmod{60} &&\\text{for every integer } n\\ge 0.\n\\end{aligned}\n$$",
+          "title": "Bala’s modulo 60 congruences for the Euler secant numbers",
+          "value": "The congruences determine the exact residue of each positive-index secant number modulo sixty from the parity of its index."
+        },
+        "zh": {
+          "statement": "设 $a(m)$ 为 OEIS A000364 的欧拉正割数。对整数 $n$，两条同余分别为\n\n$$\n\\begin{aligned}\na(2n) &\\equiv 5 \\pmod{60} &&(n\\ge 1),\\\\\na(2n+1) &\\equiv 1 \\pmod{60} &&(n\\ge 0).\n\\end{aligned}\n$$",
+          "title": "Bala 的欧拉正割数模 60 同余猜想",
+          "value": "这两条同余仅凭下标的奇偶性就确定了每个正下标正割数模六十的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A000364, FORMULA, the two congruences in Peter Bala’s July 26, 2013 entry",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the two congruences in 2013. In 2022 Charles R. Greathouse IV identified the prior results that establish them, crediting M. A. Stern for modulus four and Donald E. Knuth and Thomas J. Buckholtz for moduli three and five.",
+        "revision": "aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
+        "sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad"
+      },
+      "state": "preparing",
+      "target_digest": "b60af7ba6d37d97912f14c42a9a23a80faf8fa1a9853f8dfad8f999cf87bcaa0"
+    }
+  }
 }
