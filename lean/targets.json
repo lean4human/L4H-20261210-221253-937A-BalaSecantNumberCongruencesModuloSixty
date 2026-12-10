@@ -24,6 +24,30 @@
           "value": "这两条同余仅凭下标的奇偶性就确定了每个正下标正割数模六十的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is the base of the recurrence and outside the tested positive indices. The even clause starts at sequence index two and the odd clause starts at index one.",
+        "correspondence": {
+          "conclusion": "The required remainder modulo sixty is five at each positive even index and one at each positive odd index.",
+          "correspondence": "The Lean sum uses the predecessor of the manuscript index and the predecessor of the summation index. Its two positive-modulus remainder equalities preserve the two universal quantifiers and their endpoints.",
+          "definitions": "The integer Euler secant sequence starts at index zero. The formal exponential generating function and its coefficient recurrence identify the same sequence.",
+          "hypotheses": "The sequence is integer-valued on the natural numbers, with initial value one and the stated recurrence at every positive index.",
+          "reviewer": "site-review-6cc2HdShxSaEnYwDoQVljtq2CtMaGBCMeLAEW9t61B0",
+          "scope": "The frozen proposition formalizes Bala’s independently dated 2013 pair of congruences. The same OEIS entry also records a separate identity conjecture and a 2023 question about pure periodicity for general moduli.",
+          "source_statement": "The frozen statement gives both congruences in the July 26, 2013 FORMULA entry of OEIS A000364 credited to Peter Bala."
+        },
+        "dependencies": "The target uses Mathlib for finite index types, binomial coefficients, finite sums and integer remainder. The historical modular results provide literature context for a proof.",
+        "domains": "The sequence has natural indices and integer values. Each manuscript quantifier over integers with the stated nonnegative lower bound agrees with the corresponding Lean quantifier.",
+        "evidence": {
+          "audit_sha256": "9fe3f8ff3f969e2d8f20857412b482f75066813488908af6ae86bd6842b11966",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fe2cf8f791700c08e6dad2433ff0ea4db8db8dd397bc7d280a156502ebcc2de"
+        },
+        "nonvacuity": "The initial value supplies the base, and every recurrence step uses finitely many strictly earlier values. This defines one integer sequence and makes both universal conclusions substantive.",
+        "preparer": "site-publication-aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
+        "reviewer": "site-review-6cc2HdShxSaEnYwDoQVljtq2CtMaGBCMeLAEW9t61B0",
+        "source_sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad",
+        "target_digest": "b60af7ba6d37d97912f14c42a9a23a80faf8fa1a9853f8dfad8f999cf87bcaa0"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
         "sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b60af7ba6d37d97912f14c42a9a23a80faf8fa1a9853f8dfad8f999cf87bcaa0"
     }
   }
