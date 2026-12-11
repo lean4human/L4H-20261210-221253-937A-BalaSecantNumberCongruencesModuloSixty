@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $m$ ranges over the nonnegative integers. The integer sequence $a$ has the formal exponential generating function\n\n$$\n\\sum_{m=0}^{\\infty} a(m)\\frac{x^{2m}}{(2m)!}=\\sec x=\\frac{1}{\\cos x}.\n$$\n\nEquivalently, multiplying by the formal series for the cosine gives the defining recurrence\n\n$$\na(0)=1,\\qquad",
+      "id": "initial_value",
+      "lean_fragment": "  ∀ a : Nat → Int,\n    a 0 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $m$ ranges over the nonnegative integers. The integer sequence $a$ has the formal exponential generating function\n\n$$\n\\sum_{m=0}^{\\infty} a(m)\\frac{x^{2m}}{(2m)!}=\\sec x=\\frac{1}{\\cos x}.\n$$\n\nEquivalently, multiplying by the formal series for the cosine gives the defining recurrence\n\n$$\na(0)=1,\\qquad\na(m)=\\sum_{j=1}^{m}(-1)^{j+1}\\binom{2m}{2j}\\,a(m-j)\n\\quad(m\\ge 1).",
+      "id": "defining_recurrence",
+      "lean_fragment": "    (∀ n : Nat,\n      a (n + 1) =\n        Finset.sum Finset.univ (fun j : Fin (n + 1) =>\n          (-1 : Int) ^ (j.val + 2) *\n            (Nat.choose (2 * (n + 1)) (2 * (j.val + 1)) : Int) *\n            a (n - j.val))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n) &\\equiv 5 \\pmod{60} &&\\text{for every integer } n\\ge 1,\\\\",
+      "id": "even_congruence",
+      "lean_fragment": "    (∀ n : Nat, 1 ≤ n → a (2 * n) % 60 = 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2n+1) &\\equiv 1 \\pmod{60} &&\\text{for every integer } n\\ge 0.",
+      "id": "odd_congruence",
+      "lean_fragment": "    (∀ n : Nat, a (2 * n + 1) % 60 = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the integer secant sequence by its initial value and recurrence. It asks for both congruences, beginning at index two for even indices and at index one for odd indices.",
+      "credit": "Peter Bala proposed both congruences in OEIS A000364 on July 26, 2013. On March 23, 2022, Charles R. Greathouse IV credited Stern’s result modulo four and Knuth and Buckholtz’s results modulo three and five as the basis for both congruences.",
+      "motivation": "Bala’s two congruences determine the residue modulo sixty of every positive-index Euler secant number from the parity of its index.",
+      "statement": "Let $a(m)$ be the Euler secant numbers in OEIS A000364. The two congruences are\n\n$$\n\\begin{aligned}\na(2n) &\\equiv 5 \\pmod{60} &&\\text{for every integer } n\\ge 1,\\\\\na(2n+1) &\\equiv 1 \\pmod{60} &&\\text{for every integer } n\\ge 0.\n\\end{aligned}\n$$",
+      "title": "Bala’s modulo 60 congruences for the Euler secant numbers"
+    },
+    "zh": {
+      "contribution": "Lean 命题以初值和递推式规定整数正割数列，要求同时建立从下标二开始的偶数情形与从下标一开始的奇数情形。",
+      "credit": "Peter Bala 于二〇一三年七月二十六日在 OEIS A000364 提出两条同余。Charles R. Greathouse IV 于二〇二二年三月二十三日说明，两条同余可由 Stern 的模四结果与 Knuth 和 Buckholtz 的模三、模五结果推出。",
+      "motivation": "Bala 的两条同余用下标的奇偶性确定每个正下标欧拉正割数模六十的余数。",
+      "statement": "设 $a(m)$ 为 OEIS A000364 的欧拉正割数。对整数 $n$，两条同余分别为\n\n$$\n\\begin{aligned}\na(2n) &\\equiv 5 \\pmod{60} &&(n\\ge 1),\\\\\na(2n+1) &\\equiv 1 \\pmod{60} &&(n\\ge 0).\n\\end{aligned}\n$$",
+      "title": "Bala 的欧拉正割数模 60 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221253-937A-BalaSecantNumberCongruencesModuloSixty",
+  "review_scope": {
+    "boundary_cases": "Index zero is the base of the recurrence and outside the tested positive indices. The even clause starts at sequence index two and the odd clause starts at index one.",
+    "correspondence": {
+      "conclusion": "The required remainder modulo sixty is five at each positive even index and one at each positive odd index.",
+      "correspondence": "The Lean sum uses the predecessor of the manuscript index and the predecessor of the summation index. Its two positive-modulus remainder equalities preserve the two universal quantifiers and their endpoints.",
+      "definitions": "The integer Euler secant sequence starts at index zero. The formal exponential generating function and its coefficient recurrence identify the same sequence.",
+      "hypotheses": "The sequence is integer-valued on the natural numbers, with initial value one and the stated recurrence at every positive index.",
+      "reviewer": "site-review-6cc2HdShxSaEnYwDoQVljtq2CtMaGBCMeLAEW9t61B0",
+      "scope": "The frozen proposition formalizes Bala’s independently dated 2013 pair of congruences. The same OEIS entry also records a separate identity conjecture and a 2023 question about pure periodicity for general moduli.",
+      "source_statement": "The frozen statement gives both congruences in the July 26, 2013 FORMULA entry of OEIS A000364 credited to Peter Bala."
+    },
+    "dependencies": "The target uses Mathlib for finite index types, binomial coefficients, finite sums and integer remainder. The historical modular results provide literature context for a proof.",
+    "domains": "The sequence has natural indices and integer values. Each manuscript quantifier over integers with the stated nonnegative lower bound agrees with the corresponding Lean quantifier.",
+    "nonvacuity": "The initial value supplies the base, and every recurrence step uses finitely many strictly earlier values. This defines one integer sequence and makes both universal conclusions substantive.",
+    "preparer": "site-publication-aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
+    "reviewer": "site-review-6cc2HdShxSaEnYwDoQVljtq2CtMaGBCMeLAEW9t61B0",
+    "source_sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad",
+    "target_digest": "b60af7ba6d37d97912f14c42a9a23a80faf8fa1a9853f8dfad8f999cf87bcaa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A000364, FORMULA, the two congruences in Peter Bala’s July 26, 2013 entry",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the two congruences in 2013. In 2022 Charles R. Greathouse IV identified the prior results that establish them, crediting M. A. Stern for modulus four and Donald E. Knuth and Thomas J. Buckholtz for moduli three and five.",
+    "revision": "aa17d608eea2c9d9edd5bc1463fbedaf12746a2a",
+    "sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad"
+  },
+  "source_digest": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad",
+  "sources": {
+    "README.md": {
+      "sha256": "bcb4abc8a41a67b5c68befc3c06d86bd20feb31e8fd84bfe861a83e7b34fbdad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : Nat → Int,\n    a 0 = 1 →\n    (∀ n : Nat,\n      a (n + 1) =\n        Finset.sum Finset.univ (fun j : Fin (n + 1) =>\n          (-1 : Int) ^ (j.val + 2) *\n            (Nat.choose (2 * (n + 1)) (2 * (j.val + 1)) : Int) *\n            a (n - j.val))) →\n    (∀ n : Nat, 1 ≤ n → a (2 * n) % 60 = 5) ∧\n    (∀ n : Nat, a (2 * n + 1) % 60 = 1)\n",
+    "state": "preparing",
+    "target_digest": "b60af7ba6d37d97912f14c42a9a23a80faf8fa1a9853f8dfad8f999cf87bcaa0"
+  },
+  "target_id": "proposition"
+}
